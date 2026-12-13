@@ -1,47 +1,47 @@
 {
   "app": {
-    "version": "0.8.3",
-    "notes": "https://github.com/canyavall/myjobs/releases/tag/v0.8.3",
+    "version": "0.8.4",
+    "notes": "https://github.com/canyavall/myjobs/releases/tag/v0.8.4",
     "min_supported": "0.0.0",
     "binaries": {
       "windows-x64": {
-        "url": "https://github.com/canyavall/myjobs/releases/download/v0.8.3/myjobs-windows-x64.exe",
-        "sha256": "51c7f1ce00dd65ebb66f4703fc35b8cf44d7930d695bdee490fec368e1ef84e2",
-        "size": 147653120
+        "url": "https://github.com/canyavall/myjobs/releases/download/v0.8.4/myjobs-windows-x64.exe",
+        "sha256": "766504098713bfd23777ac67714804f0a557043ca3ba5aa6894d173962c533c8",
+        "size": 147104256
       },
       "linux-x64": {
-        "url": "https://github.com/canyavall/myjobs/releases/download/v0.8.3/myjobs-linux-x64",
-        "sha256": "b4e8ced88833c62285721d80f29e00fdd3e1adeb71794e9052e59266a3d98872",
-        "size": 136504211
+        "url": "https://github.com/canyavall/myjobs/releases/download/v0.8.4/myjobs-linux-x64",
+        "sha256": "8105e3bf49fb665f60afb0532098c1d0f5586d519fe2ec816c0655773d460ff9",
+        "size": 141117616
       },
       "darwin-arm64": {
-        "url": "https://github.com/canyavall/myjobs/releases/download/v0.8.3/myjobs-darwin-arm64",
-        "sha256": "c9ca00a92606651fad8470e82bb2502dbae6be5e7022f36cadb0839055c1f26c",
-        "size": 92362496
+        "url": "https://github.com/canyavall/myjobs/releases/download/v0.8.4/myjobs-darwin-arm64",
+        "sha256": "da0d0549cd2e307026a3ac9f5beaa92917c041bec3f2795db578ba94a7c441cf",
+        "size": 121327088
       },
       "darwin-x64": {
-        "url": "https://github.com/canyavall/myjobs/releases/download/v0.8.3/myjobs-darwin-x64",
-        "sha256": "b42260aa3a86fa77b9a2929fd21cb48ffd62bf88cf1bb921922a57d4502a8540",
-        "size": 98498752
+        "url": "https://github.com/canyavall/myjobs/releases/download/v0.8.4/myjobs-darwin-x64",
+        "sha256": "284ae2ccb3c2cee9cc2d03b105833fc611ab99be1f0fc50bc62f1c8bc6eace8d",
+        "size": 130398752
       }
     }
   },
   "data": {
     "sources/boards.json": {
-      "version": 60,
-      "sha256": "33df7869a21e93c95177e6d44b4a5fa532687c02e59c69c45f04d79172e6c0aa",
+      "version": 61,
+      "sha256": "96009bd6590133e9ed60463c613b7d86e45c772ed771a4b1999279d9247b7bba",
       "url": "https://raw.githubusercontent.com/canyavall/myjobs/main/data/boards.json",
       "min_app": "0.3.1"
     },
     "sources/cities.json": {
-      "version": 3,
-      "sha256": "e679dfdfc8ce2ec113a21d902f1311a9b520d5d26aaacadf6795d3b616262eb9",
+      "version": 4,
+      "sha256": "12f70be207d07c79c165930cb528ddb2de0d147614fa66a0890cdd9ab7b5d8cd",
       "url": "https://raw.githubusercontent.com/canyavall/myjobs/main/data/cities.json",
       "min_app": "0.3.1"
     },
     "sources/companies.json": {
-      "version": 163,
-      "sha256": "ff6cdc6a776c46bd5a38efa1965be87644d537a54ce870e67f8fa2974c8a370d",
+      "version": 184,
+      "sha256": "00cdd881d43e151d708aa5fadc04b03da4626ffe60231c8247cb6d4aacc5fbd5",
       "url": "https://raw.githubusercontent.com/canyavall/myjobs/main/data/companies.json",
       "min_app": "0.3.1"
     },
@@ -52,14 +52,14 @@
       "min_app": "0.0.0"
     },
     "sources/dictionary.json": {
-      "version": 54,
-      "sha256": "6289d3345be3c9b6e827657fd04649bf03c8280dcfb63c87a499ba6f8f521a1c",
+      "version": 55,
+      "sha256": "f3f761e44565acdc09d865c8c9d5ee9fd6ddc3c64ef4a8c62e79d95dd8b0f776",
       "url": "https://raw.githubusercontent.com/canyavall/myjobs/main/data/dictionary.json",
       "min_app": "0.8.3"
     },
     "sources/logos.json": {
-      "version": 11,
-      "sha256": "bb7b485889e55420b55e721d7f36f1bf1d4b665d733d9932f4c469fa0445fbe6",
+      "version": 12,
+      "sha256": "9dd2ea3a3dab92c8fa645323b4fe514147b1f05195ff758cdc8bfc1bf6fb89ac",
       "url": "https://raw.githubusercontent.com/canyavall/myjobs/main/data/logos.json",
       "min_app": "0.3.1"
     },
@@ -76,8 +76,8 @@
       "min_app": "0.3.1"
     },
     "sources/professions.json": {
-      "version": 26,
-      "sha256": "a29c0dd44a9cb52dd49c5c3f4f681ab9cc0313b0a08652c67d2ec819d7d50ab4",
+      "version": 32,
+      "sha256": "4626a062151de234760410722f67751c5128514ad9803e7b74d1fe6022b0c1d5",
       "url": "https://raw.githubusercontent.com/canyavall/myjobs/main/data/professions.json",
       "min_app": "0.8.2"
     },
@@ -94,5 +94,5 @@
       "min_app": "0.0.0"
     }
   },
-  "issued": "2026-11-14T18:17:42Z"
+  "issued": "2026-12-13T17:28:22Z"
 }
