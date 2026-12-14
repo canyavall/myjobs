@@ -1,28 +1,28 @@
 {
   "app": {
-    "version": "0.8.4",
-    "notes": "https://github.com/canyavall/myjobs/releases/tag/v0.8.4",
+    "version": "0.9.0",
+    "notes": "https://github.com/canyavall/myjobs/releases/tag/v0.9.0",
     "min_supported": "0.0.0",
     "binaries": {
       "windows-x64": {
-        "url": "https://github.com/canyavall/myjobs/releases/download/v0.8.4/myjobs-windows-x64.exe",
-        "sha256": "766504098713bfd23777ac67714804f0a557043ca3ba5aa6894d173962c533c8",
-        "size": 147104256
+        "url": "https://github.com/canyavall/myjobs/releases/download/v0.9.0/myjobs-windows-x64.exe",
+        "sha256": "9b428f95302491d96c73cb87a64f433c71336e49e25eb5dac8fad84f72f139cd",
+        "size": 147194368
       },
       "linux-x64": {
-        "url": "https://github.com/canyavall/myjobs/releases/download/v0.8.4/myjobs-linux-x64",
-        "sha256": "8105e3bf49fb665f60afb0532098c1d0f5586d519fe2ec816c0655773d460ff9",
-        "size": 141117616
+        "url": "https://github.com/canyavall/myjobs/releases/download/v0.9.0/myjobs-linux-x64",
+        "sha256": "7086d4d0e5aa44308908b878cb3056c3a39f0ba8db5bc62e45f8d45b268390df",
+        "size": 141207728
       },
       "darwin-arm64": {
-        "url": "https://github.com/canyavall/myjobs/releases/download/v0.8.4/myjobs-darwin-arm64",
-        "sha256": "da0d0549cd2e307026a3ac9f5beaa92917c041bec3f2795db578ba94a7c441cf",
-        "size": 121327088
+        "url": "https://github.com/canyavall/myjobs/releases/download/v0.9.0/myjobs-darwin-arm64",
+        "sha256": "02350bde12b891bb069f0f07f756743cb15f35df55e8ddd8668d6f2ffdd03f68",
+        "size": 121426160
       },
       "darwin-x64": {
-        "url": "https://github.com/canyavall/myjobs/releases/download/v0.8.4/myjobs-darwin-x64",
-        "sha256": "284ae2ccb3c2cee9cc2d03b105833fc611ab99be1f0fc50bc62f1c8bc6eace8d",
-        "size": 130398752
+        "url": "https://github.com/canyavall/myjobs/releases/download/v0.9.0/myjobs-darwin-x64",
+        "sha256": "a68639a8756d756b49e7b2854ccb3a03a3880d7e62a13e6d7268f1dc588d6f15",
+        "size": 130497824
       }
     }
   },
@@ -94,5 +94,5 @@
       "min_app": "0.0.0"
     }
   },
-  "issued": "2026-12-13T17:28:22Z"
+  "issued": "2026-12-14T20:17:27Z"
 }
