@@ -1,27 +1,27 @@
 {
   "app": {
-    "version": "0.10.0",
-    "notes": "https://github.com/canyavall/myjobs/releases/tag/v0.10.0",
+    "version": "0.10.1",
+    "notes": "https://github.com/canyavall/myjobs/releases/tag/v0.10.1",
     "min_supported": "0.0.0",
     "binaries": {
       "windows-x64": {
-        "url": "https://github.com/canyavall/myjobs/releases/download/v0.10.0/myjobs-windows-x64.exe",
-        "sha256": "0aa0fb79f457957fc774372557f33802f701a6fedacbd61c641e2524eb9c8226",
-        "size": 147584512
+        "url": "https://github.com/canyavall/myjobs/releases/download/v0.10.1/myjobs-windows-x64.exe",
+        "sha256": "c72fec396539ea57ede90badca123ad633c80bd61d2c40d9930c41ca7f3e9847",
+        "size": 147584000
       },
       "linux-x64": {
-        "url": "https://github.com/canyavall/myjobs/releases/download/v0.10.0/myjobs-linux-x64",
-        "sha256": "54f5107b489aa717f5322d419e1354e9c25fd6fe679178ce66b9e4bcda530394",
+        "url": "https://github.com/canyavall/myjobs/releases/download/v0.10.1/myjobs-linux-x64",
+        "sha256": "4ffe52cca3699a781f0e308e6c4a05b7e7d55b1e18a828bd37ecbd5eb7034e20",
         "size": 141600944
       },
       "darwin-arm64": {
-        "url": "https://github.com/canyavall/myjobs/releases/download/v0.10.0/myjobs-darwin-arm64",
-        "sha256": "431692163467f0f71db6a1e114778e71e1e80fae3245136d7d5c13d82cfb07fa",
+        "url": "https://github.com/canyavall/myjobs/releases/download/v0.10.1/myjobs-darwin-arm64",
+        "sha256": "f8c3599cc6253180ea8fa79e8f29fa62fbe22b68a7c342d0d0eea0e0f0566b75",
         "size": 121822448
       },
       "darwin-x64": {
-        "url": "https://github.com/canyavall/myjobs/releases/download/v0.10.0/myjobs-darwin-x64",
-        "sha256": "33feaa759b2ff462e89ef898996411db84c97d7ce7eced396ece1500bdbd709c",
+        "url": "https://github.com/canyavall/myjobs/releases/download/v0.10.1/myjobs-darwin-x64",
+        "sha256": "5f098b13eaf8aea813a42e5068dce0e137e67e8c5cb78f8fc5e06d3459452a2d",
         "size": 130894112
       }
     }
@@ -94,5 +94,5 @@
       "min_app": "0.0.0"
     }
   },
-  "issued": "2026-12-17T17:16:40Z"
+  "issued": "2026-12-17T22:09:49Z"
 }
