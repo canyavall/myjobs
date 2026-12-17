@@ -3,264 +3,674 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>myJobs</title>
-<meta name="description" content="myJobs reads job postings for the skills they ask for and scores each one against your own skills. It runs on your computer: no account, no telemetry.">
-<meta name="color-scheme" content="light dark">
-<meta property="og:title" content="myJobs">
-<meta property="og:description" content="Jobs scored against your own skills, on your own machine.">
+<title>myJobs — job search on your computer</title>
+<meta name="description" content="myJobs is a free desktop app that ranks jobs by your skills, straight from employers' career sites. No account, nothing sponsored, everything on your computer.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0B0C0E" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F5F5F3" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://canyavall.github.io/myjobs/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="myJobs">
+<meta property="og:url" content="https://canyavall.github.io/myjobs/">
+<meta property="og:title" content="myJobs — job search on your computer">
+<meta property="og:description" content="Jobs straight from employers' career sites, ranked by your skills. No account. Nothing sponsored. Free for Windows, macOS and Linux.">
 <meta property="og:image" content="https://canyavall.github.io/myjobs/img/social_media_card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="myJobs — job search on your computer">
+<meta name="twitter:description" content="Jobs straight from employers' career sites, ranked by your skills. No account. Nothing sponsored.">
+<meta name="twitter:image" content="https://canyavall.github.io/myjobs/img/social_media_card.png">
 <link rel="icon" type="image/png" sizes="32x32" href="img/app_icon_32x32.png">
 <link rel="apple-touch-icon" href="img/app_icon_192x192.png">
-<link rel="stylesheet" href="style.css">
-<script src="download.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Light is the complete counterpart; the design is tuned dark-first. */
+:root{
+  --bg:#F5F5F3; --bg-2:#ECECE8; --tile:#FFFFFF; --tile-2:#F6F6F3; --tile-3:#EFEFEA; --line:rgba(20,22,24,.09); --line-2:rgba(20,22,24,.16);
+  --ink:#16181A; --ink-2:#3B4043; --muted:#585E62;
+  --orange:#F66B21; --orange-ink:#B8470D; --on-orange:#1F2224; --teal:#24B2B7; --link:#00767A;
+  --glow-o:rgba(246,107,33,.16); --glow-t:rgba(36,178,183,.14); --rim:rgba(20,22,24,.06);
+  --green:#2E7D32; --green-soft:#E1F0E0; --tan:#A98E66; --tan-soft:#F1E9DC; --teal-soft:#DCF2F2; --orange-soft:#FDE6D8;
+  --track:#E6E5E0; --focus:#00767A; --nav:rgba(245,245,243,.78);
+  --shadow:0 1px 0 rgba(255,255,255,.8) inset,0 1px 2px rgba(20,22,24,.04),0 18px 40px -24px rgba(20,22,24,.22);
+  --shot-shadow:0 30px 60px -30px rgba(20,22,24,.35);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B0C0E; --bg-2:#101114; --tile:#131518; --tile-2:#181B1F; --tile-3:#1E2126; --line:rgba(255,255,255,.07); --line-2:rgba(255,255,255,.13);
+    --ink:#F2F2EF; --ink-2:#C9CCCC; --muted:#9097A0;
+    --orange-ink:#FF9A5C; --link:#4CC8CC;
+    --glow-o:rgba(246,107,33,.20); --glow-t:rgba(36,178,183,.16); --rim:rgba(255,255,255,.05);
+    --green:#7CCB80; --green-soft:#16281A; --tan:#C9B08A; --tan-soft:#2C261D; --teal-soft:#0F2B2C; --orange-soft:#33200F;
+    --track:#262A30; --focus:#4CC8CC; --nav:rgba(11,12,14,.72);
+    --shadow:0 1px 0 rgba(255,255,255,.04) inset,0 24px 48px -28px rgba(0,0,0,.8);
+    --shot-shadow:0 40px 80px -30px rgba(0,0,0,.9);
+    color-scheme:dark;
+  }
+  :root:not([data-theme="light"]) .im-l{display:none}
+  :root:not([data-theme="light"]) .im-d{display:block}
+}
+:root[data-theme="dark"]{
+  --bg:#0B0C0E; --bg-2:#101114; --tile:#131518; --tile-2:#181B1F; --tile-3:#1E2126; --line:rgba(255,255,255,.07); --line-2:rgba(255,255,255,.13);
+  --ink:#F2F2EF; --ink-2:#C9CCCC; --muted:#9097A0;
+  --orange-ink:#FF9A5C; --link:#4CC8CC;
+  --glow-o:rgba(246,107,33,.20); --glow-t:rgba(36,178,183,.16); --rim:rgba(255,255,255,.05);
+  --green:#7CCB80; --green-soft:#16281A; --tan:#C9B08A; --tan-soft:#2C261D; --teal-soft:#0F2B2C; --orange-soft:#33200F;
+  --track:#262A30; --focus:#4CC8CC; --nav:rgba(11,12,14,.72);
+  --shadow:0 1px 0 rgba(255,255,255,.04) inset,0 24px 48px -28px rgba(0,0,0,.8);
+  --shot-shadow:0 40px 80px -30px rgba(0,0,0,.9);
+  color-scheme:dark;
+}
+:root[data-theme="dark"] .im-l{display:none}
+:root[data-theme="dark"] .im-d{display:block}
+.im-d{display:none}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--link);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:8px}
+.mono{font-family:"Geist Mono",ui-monospace,Consolas,monospace}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px;position:relative}
+.skip{position:absolute;left:-999px;top:8px;background:var(--orange);color:var(--on-orange);padding:8px 14px;border-radius:999px;font-weight:600;z-index:40}
+.skip:focus{left:8px}
+
+/* page glow */
+.glow{position:absolute;inset:0 0 auto 0;height:1100px;pointer-events:none;z-index:0;overflow:hidden}
+.glow::before,.glow::after{content:"";position:absolute;border-radius:50%;filter:blur(80px)}
+.glow::before{width:760px;height:520px;left:calc(50% - 560px);top:-160px;background:var(--glow-o)}
+.glow::after{width:700px;height:520px;left:calc(50% - 40px);top:-80px;background:var(--glow-t)}
+.grid-bg{position:absolute;inset:0 0 auto 0;height:900px;pointer-events:none;z-index:0;
+  background-image:linear-gradient(var(--rim) 1px,transparent 1px),linear-gradient(90deg,var(--rim) 1px,transparent 1px);background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(70% 60% at 50% 20%,#000 0%,transparent 75%);mask-image:radial-gradient(70% 60% at 50% 20%,#000 0%,transparent 75%)}
+main,header,footer{position:relative;z-index:1}
+
+/* nav */
+header.top{position:sticky;top:0;z-index:30;background:var(--nav);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:650;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.brand img{width:26px;height:26px}
+.top nav{display:flex;gap:4px;align-items:center}
+.top nav a.nl{color:var(--muted);text-decoration:none;padding:7px 12px;border-radius:8px;font-size:14.5px;font-weight:500;transition:color .15s}
+.top nav a.nl:hover{color:var(--ink)}
+.iconbtn{width:36px;height:36px;border-radius:10px;border:1px solid var(--line-2);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;margin-left:6px}
+.iconbtn svg{width:16px;height:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:12px 20px;font-weight:600;text-decoration:none;font-size:15.5px;border:1px solid transparent;cursor:pointer;font-family:inherit;line-height:1.2;transition:filter .15s,border-color .15s,background .15s}
+.btn-o{background:var(--orange);color:var(--on-orange);box-shadow:0 0 0 1px rgba(255,255,255,.12) inset,0 8px 30px -8px rgba(246,107,33,.55)}
+.btn-o:hover{filter:brightness(1.07)}
+.btn-q{background:var(--tile-2);color:var(--ink);border-color:var(--line-2)}
+.btn-q:hover{border-color:var(--muted)}
+.btn-sm{padding:8px 14px;font-size:14px;border-radius:10px}
+.btn kbd{font-family:"Geist Mono",monospace;font-size:12px;opacity:.75}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
+.tile{position:relative;background:linear-gradient(180deg,var(--tile-2),var(--tile) 140px);border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:var(--shadow);overflow:hidden;min-width:0}
+.tile::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(420px 160px at var(--gx,20%) 0%,var(--rim),transparent 70%)}
+.tile h2,.tile h3{margin:0;letter-spacing:-.025em;line-height:1.14}
+.tile h3{font-size:22px;font-weight:620}
+.label{display:inline-flex;align-items:center;gap:8px;font-family:"Geist Mono",ui-monospace,Consolas,monospace;font-size:12px;letter-spacing:.02em;color:var(--muted);margin:0 0 14px}
+.label i{width:6px;height:6px;border-radius:50%;background:var(--orange);box-shadow:0 0 10px 1px var(--orange)}
+.label i.t{background:var(--teal);box-shadow:0 0 10px 1px var(--teal)}
+.tile p.d{margin:10px 0 0;color:var(--muted);max-width:50ch;font-size:15.5px}
+.tile p.d b{color:var(--ink);font-weight:550}
+.s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}.s12{grid-column:span 12}
+
+.sechead{text-align:center;margin:120px auto 36px;max-width:760px}
+.sechead .kicker{font-family:"Geist Mono",monospace;font-size:12.5px;color:var(--orange-ink);letter-spacing:.04em;margin:0 0 14px}
+.sechead h2{font-size:clamp(32px,4.2vw,54px);margin:0;letter-spacing:-.045em;line-height:1.02;font-weight:650;
+  background:linear-gradient(180deg,var(--ink) 30%,var(--muted));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sechead p{margin:16px auto 0;color:var(--muted);max-width:52ch;font-size:18px}
+
+/* crop: --fx/--fy top-left of the region (fraction of the image), --z zoom, --r image height/width */
+.crop{position:relative;overflow:hidden;aspect-ratio:var(--ar,16/10)}
+.crop img{width:calc(var(--z,1) * 100%);max-width:none;height:auto;margin-left:calc(var(--fx,0) * var(--z,1) * -100%);margin-top:calc(var(--fy,0) * var(--z,1) * var(--r,.625) * -100%)}
+.shot{border-radius:14px;border:1px solid var(--line-2);box-shadow:var(--shot-shadow);background:var(--tile-3)}
+.bleed{margin:26px -28px -28px 28px;border-radius:14px 0 0 0;border-right:0;border-bottom:0}
+.bleed-c{margin:26px 0 -28px;border-radius:14px 14px 0 0;border-bottom:0}
+
+/* hero */
+.hero{padding-top:88px;text-align:center}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:999px;border:1px solid var(--line-2);background:var(--tile);font-size:13.5px;color:var(--ink-2);text-decoration:none}
+.badge span{font-family:"Geist Mono",monospace;font-size:11.5px;padding:3px 8px;border-radius:999px;background:var(--orange);color:var(--on-orange);font-weight:600}
+.hero h1{font-size:clamp(44px,7.2vw,96px);line-height:.96;letter-spacing:-.055em;margin:26px auto 0;font-weight:680;max-width:11ch;
+  background:linear-gradient(180deg,var(--ink) 40%,var(--muted) 120%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lede{font-size:clamp(18px,1.6vw,21px);color:var(--muted);margin:24px auto 0;max-width:46ch}
+.hero .lede b{color:var(--ink);font-weight:550}
+.hero-cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.promises{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 22px;margin:28px 0 0;padding:0;list-style:none;font-size:14px;color:var(--muted)}
+.promises li{display:flex;align-items:center;gap:8px}
+.promises li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--teal)}
+.hero-bento{margin-top:64px;text-align:left}
+.hero-shot{padding:0;background:var(--tile);display:flex;flex-direction:column}
+.hero-shot .crop{flex:1;background:var(--tile-3)}
+.hero-shot .chrome{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.hero-shot .chrome i{width:10px;height:10px;border-radius:50%;background:var(--line-2)}
+.hero-shot .chrome span{margin:0 auto;font-family:"Geist Mono",monospace;font-size:12px;color:var(--muted);padding-right:40px}
+.hero-shot .note{position:absolute;right:14px;bottom:14px;font-size:12.5px;color:var(--ink-2);background:var(--nav);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line-2);border-radius:999px;padding:5px 11px}
+
+/* score tile */
+.score{display:flex;flex-direction:column;gap:14px;--gx:90%}
+.score-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+.score-head p.d{font-size:14.5px;margin-top:8px}
+.ring{width:96px;height:96px;flex:none;position:relative}
+.ring svg{width:96px;height:96px;transform:rotate(-90deg);overflow:visible}
+.ring svg circle{transition:stroke-dashoffset .35s ease}
+.ring #ringArc{filter:drop-shadow(0 0 6px rgba(246,107,33,.55))}
+.ring output{position:absolute;inset:0;display:grid;place-items:center;font-family:"Geist Mono",monospace;font-size:30px;font-weight:600;letter-spacing:-.03em}
+.posting{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13.5px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--tile-2)}
+.posting small{color:var(--muted);font-family:"Geist Mono",monospace;font-size:11.5px;white-space:nowrap}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 22px 46px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.rows li:last-child{border-bottom:0}
+.rows .nm{min-width:0}
+.rows .nm b{display:block;font-weight:550;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rows .nm small{display:block;color:var(--muted);font-family:"Geist Mono",monospace;font-size:11px}
+.rows .val{font-family:"Geist Mono",monospace;text-align:center;font-weight:600}
+.rows .pt{font-family:"Geist Mono",monospace;text-align:right;color:var(--ink-2);font-size:13.5px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:999px;background:linear-gradient(90deg,var(--c) var(--p),var(--track) var(--p))}
+input[type=range]::-moz-range-track{height:4px;border-radius:999px;background:linear-gradient(90deg,var(--c) var(--p),var(--track) var(--p))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--ink);border:3px solid var(--tile);box-shadow:0 0 0 1px var(--line-2);margin-top:-6px}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--ink);border:3px solid var(--tile)}
+input[type=range]:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.score-foot{display:flex;gap:6px;flex-wrap:wrap}
+.chipbtn{font:500 13px/1 "Geist Mono",monospace;padding:8px 11px;border-radius:9px;border:1px solid var(--line-2);background:transparent;color:var(--ink-2);cursor:pointer}
+.chipbtn:hover{color:var(--ink);border-color:var(--muted)}
+.sum{font-family:"Geist Mono",monospace;font-size:12px;color:var(--muted);line-height:1.65;margin:0;padding:12px;border-radius:12px;background:var(--tile-2);border:1px dashed var(--line-2);overflow-wrap:anywhere}
+.sum b{color:var(--ink);font-weight:600}
+
+/* small parts */
+.doors{margin-top:22px;display:flex;flex-direction:column;gap:8px}
+.door{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--tile-2);font-size:14.5px}
+.door.main{border-color:color-mix(in srgb,var(--teal) 55%,transparent);background:var(--teal-soft)}
+.door .ic{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--tile-3);flex:none;font-size:11.5px;font-weight:700;font-family:"Geist Mono",monospace}
+.door small{color:var(--muted);display:block;font-size:12.5px}
+.strike{margin-top:18px;display:flex;gap:6px;flex-wrap:wrap}
+.strike span{font-family:"Geist Mono",monospace;font-size:12px;padding:5px 9px;border-radius:8px;border:1px solid var(--line);color:var(--muted);text-decoration:line-through;text-decoration-color:var(--orange);text-decoration-thickness:1.5px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:22px}
+.stats div{background:var(--tile);padding:16px}
+.stats b{display:block;font-size:30px;font-weight:650;letter-spacing:-.03em;line-height:1}
+.stats small{display:block;color:var(--muted);font-size:12.5px;margin-top:6px}
+.stats b.g{color:var(--green)}.stats b.t{color:var(--tan)}
+.kwrow{display:flex;align-items:center;gap:14px;margin-top:20px}
+.kwrow .pct{font-size:48px;font-weight:650;letter-spacing:-.04em;line-height:1;color:var(--green)}
+.grade{font-family:"Geist Mono",monospace;font-size:13px;font-weight:600;padding:4px 9px;border-radius:8px;background:var(--tan-soft);color:var(--ink)}
+.raise{list-style:none;margin:16px 0 0;padding:0;font-size:14.5px}
+.raise li{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line);align-items:baseline}
+.raise .n{font-family:"Geist Mono",monospace;color:var(--muted);width:14px;flex:none}
+.raise .p{margin-left:auto;font-family:"Geist Mono",monospace;font-size:12.5px;color:var(--green);background:var(--green-soft);padding:2px 8px;border-radius:999px;white-space:nowrap}
+.true{margin:12px 0 0;font-size:13px;color:var(--muted)}
+
+/* timeline (kept from p08) */
+.tl{list-style:none;margin:20px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:13px;top:10px;bottom:10px;width:2px;background:var(--line-2)}
+.tl li{position:relative;display:flex;gap:14px;align-items:flex-start;padding:7px 0}
+.tl .dot{width:28px;height:28px;border-radius:50%;background:var(--tile-2);border:2px solid var(--teal);flex:none;z-index:1;box-shadow:0 0 12px -2px color-mix(in srgb,var(--teal) 60%,transparent)}
+.tl .dot.wait{border-style:dashed;border-color:var(--muted);box-shadow:none}
+.tl b{font-weight:600}
+.tl small{display:block;color:var(--muted);font-size:13px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.chips span{font-size:12.5px;padding:5px 10px;border-radius:999px;background:var(--tile-2);border:1px solid var(--line-2)}
+
+/* privacy */
+.flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:18px;align-items:center;margin-top:24px}
+.box{border:1px solid var(--line-2);border-radius:16px;padding:18px;background:var(--tile-2)}
+.box h4{margin:0 0 10px;font-size:13px;font-family:"Geist Mono",monospace;font-weight:500;color:var(--muted);letter-spacing:.02em}
+.box ul{list-style:none;margin:0;padding:0;font-size:14.5px}
+.box li{padding:7px 0;border-top:1px solid var(--line);display:flex;gap:10px;align-items:baseline}
+.box li:first-child{border-top:0}
+.box li small{color:var(--muted);font-size:12.5px;margin-left:auto;text-align:right}
+.box.local{border-color:color-mix(in srgb,var(--orange) 45%,transparent);background:linear-gradient(180deg,var(--orange-soft),var(--tile-2))}
+.box .db{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--orange);color:var(--on-orange);font-size:13.5px}
+.box .db b{font-family:"Geist Mono",monospace}
+.box .db svg{width:22px;height:22px;flex:none}
+.arrows{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--muted);font-family:"Geist Mono",monospace;font-size:11px}
+.arrows svg{width:56px;height:24px}
+.checks{list-style:none;margin:18px 0 0;padding:0;font-size:14.5px}
+.checks li{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.checks li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 8px var(--teal);flex:none}
+.countries{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.countries span{font-family:"Geist Mono",monospace;font-size:13px;padding:6px 10px;border-radius:9px;border:1px solid var(--line-2);color:var(--ink-2)}
+.countries span.hi{border-color:color-mix(in srgb,var(--teal) 60%,transparent);background:var(--teal-soft);color:var(--ink);font-weight:600}
+.big{font-size:clamp(34px,3.4vw,48px);font-weight:650;letter-spacing:-.045em;line-height:1;margin:6px 0 0}
+.split{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:36px;padding-bottom:0}
+.fact .src{margin:16px 0 0;font-size:12.5px;color:var(--muted)}
+
+/* download */
+.dl{text-align:center;padding:64px 32px 40px;--gx:50%;background:radial-gradient(60% 80% at 50% 0%,var(--glow-o),transparent 70%),radial-gradient(50% 70% at 80% 100%,var(--glow-t),transparent 70%),var(--tile)}
+.dl img.icon{width:72px;height:72px;margin:0 auto 22px;border-radius:18px;box-shadow:0 18px 40px -12px rgba(246,107,33,.5)}
+.dl h2{font-size:clamp(40px,5.4vw,72px);letter-spacing:-.05em;font-weight:680;margin:0;line-height:1}
+.dl .d{margin:16px auto 0!important;font-size:18px!important}
+.oses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:34px auto 0;max-width:900px;text-align:left}
+.os{display:flex;flex-direction:column;gap:3px;padding:16px;border-radius:14px;border:1px solid var(--line-2);background:var(--tile-2);text-decoration:none;color:var(--ink);transition:border-color .15s,background .15s}
+.os:hover{border-color:var(--muted)}
+.os b{font-size:16px;font-weight:600}
+.os small{font-family:"Geist Mono",monospace;font-size:11.5px;color:var(--muted)}
+.os .go{margin-top:10px;font-size:13.5px;font-weight:600;color:var(--link)}
+.os.mine{border-color:var(--orange);box-shadow:0 0 0 1px var(--orange),0 10px 30px -12px rgba(246,107,33,.6)}
+.os.mine .go::after{content:" · your system";color:var(--muted);font-weight:400}
+.warn{display:flex;gap:14px;align-items:flex-start;max-width:900px;margin:18px auto 0;text-align:left;padding:16px 18px;border-radius:14px;border:1px dashed var(--line-2);font-size:14.5px;color:var(--ink-2)}
+.warn svg{width:20px;height:20px;flex:none;color:var(--orange-ink);margin-top:2px}
+.warn b{color:var(--ink)}
+.allfiles{margin:18px 0 0;font-size:14px;color:var(--muted)}
+
+footer{padding:72px 0 48px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:24px}
+
+@media (max-width:1100px){
+  .s3,.s4,.s5{grid-column:span 6}
+  .s6,.s7,.s8{grid-column:span 12}
+  .hero-bento .s5,.hero-bento .s7{grid-column:span 12}
+  .oses{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .top nav a.nl{display:none}
+}
+@media (max-width:720px){
+  .wrap{padding:0 16px}
+  .bento{gap:10px}
+  .s3,.s4,.s5,.s6,.s7,.s8{grid-column:span 12}
+  .tile{padding:22px;border-radius:18px}
+  .hero-shot{padding:0}
+  .hero{padding-top:52px}
+  .hero-cta .btn{flex:1 1 100%}
+  .hero-shot .note{display:none}
+  .sechead{margin:80px auto 24px}
+  .sechead p{font-size:16.5px}
+  .bleed{margin:22px -22px -22px 22px}
+  .bleed-c{margin:22px 0 -22px}
+  .flow{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr;gap:0}
+  .arrows{flex-direction:row;justify-content:center}
+  .arrows svg{transform:rotate(90deg)}
+  .oses{grid-template-columns:1fr}
+  .dl{padding:40px 22px 28px}
+  .rows li{grid-template-columns:minmax(0,1fr) 22px 44px;row-gap:2px}
+  .rows li input{grid-column:1 / -1;grid-row:2}
+  .stats b{font-size:24px}
+  .stats div{padding:12px}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-
+<div class="glow" aria-hidden="true"></div>
+<div class="grid-bg" aria-hidden="true"></div>
 <header class="top">
-  <div class="wrap top-in">
-    <a class="brand" href="./">
-      <picture>
-        <source srcset="img/mark-dark.png" media="(prefers-color-scheme: dark)">
-        <img src="img/mark.png" alt="" width="32" height="32">
-      </picture>
-      <span>myJobs</span>
+  <div class="wrap">
+    <a class="brand" href="#main" aria-label="myJobs home">
+      <img class="im-l" src="img/mark.png" alt="" width="26" height="26">
+      <img class="im-d" src="img/mark-dark.png" alt="" width="26" height="26">
+      myJobs
     </a>
-    <nav aria-label="Sections">
-      <a href="#fit">Fit</a>
-      <a href="#tools">Tools</a>
-      <a href="#privacy">Privacy</a>
-      <a href="#download">Download</a>
-      <a href="https://github.com/canyavall/myjobs">GitHub</a>
+    <nav aria-label="Main">
+      <a class="nl" href="#ranking">Ranking</a>
+      <a class="nl" href="#metrics">Metrics</a>
+      <a class="nl" href="#cv">CV Studio</a>
+      <a class="nl" href="#local">Privacy</a>
+      <button class="iconbtn" type="button" id="themeBtn" aria-label="Switch to light theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>
+      </button>
+      <a class="btn btn-o btn-sm" href="#download" style="margin-left:6px">Download</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
+<!-- HERO -->
+<section class="wrap hero" aria-labelledby="h1">
+  <a class="badge" href="#local"><span>FREE</span>Desktop app for Windows, macOS and Linux</a>
+  <h1 id="h1">Your job search, on your computer.</h1>
+  <p class="lede">Jobs straight from employers' career sites, <b>ranked by your skills</b>. No account. Nothing sponsored. Nothing to sell.</p>
+  <div class="hero-cta">
+    <a class="btn btn-o" href="#download">Download free</a>
+    <a class="btn btn-q" href="#score-h">Check the score by hand</a>
+  </div>
+  <ul class="promises" aria-label="Promises">
+    <li>No account</li><li>No ads</li><li>No AI in the score</li><li>One file on your computer</li>
+  </ul>
 
-<section class="hero">
-  <div class="wrap">
-    <h1>Find the jobs that fit your skills, without handing your data to anyone.</h1>
-    <p class="lead">myJobs reads every posting for the skills it asks for and scores it against the skills you have and the ones you want to use. The list, the scores, your CV and your applications all stay on your computer. There is no account and nothing to sign up for.</p>
-    <div class="cta">
-      <a class="btn primary" id="dl-main" href="#download">Download</a>
-      <a class="btn" href="#fit">How the fit works</a>
+  <div class="bento hero-bento">
+    <div class="tile s7 hero-shot">
+      <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>myJobs · Jobs</span></div>
+      <div class="crop" style="--ar:16/11.2;--z:1.5;--fx:.01;--fy:.05">
+        <img class="im-l" src="img/02-jobs-preview-light-1600.webp" srcset="img/02-jobs-preview-light-800.webp 800w, img/02-jobs-preview-light-1600.webp 1600w" sizes="(max-width: 720px) 160vw, 1100px" alt="The Jobs screen: job cards ranked by score with their skill chips, and a preview of the top job grouped by technical skills, tooling and industry knowledge." width="1600" height="1000">
+        <img class="im-d" src="img/02-jobs-preview-dark-1600.webp" srcset="img/02-jobs-preview-dark-800.webp 800w, img/02-jobs-preview-dark-1600.webp 1600w" sizes="(max-width: 720px) 160vw, 1100px" alt="The Jobs screen: job cards ranked by score with their skill chips, and a preview of the top job grouped by technical skills, tooling and industry knowledge." width="1600" height="1000">
+      </div>
+      <span class="note">The real app, with a demo profile</span>
     </div>
-    <p class="small" id="dl-main-note">Windows, macOS and Linux. Free.</p>
-    <figure class="shot hero-shot">
-      <picture>
-        <source srcset="img/jobs-dark.webp" media="(prefers-color-scheme: dark)">
-        <img src="img/jobs-light.webp" width="1440" height="900" alt="The My Jobs screen: filters for score, profession, field and work type on the left, and job cards, each with a score, the employer, location, date, workload, language and the skills the posting asks for.">
-      </picture>
-      <figcaption>My Jobs, with the demo profile "Alex Demo".</figcaption>
-    </figure>
+
+    <div class="tile s5 score" aria-labelledby="score-h">
+      <div class="score-head">
+        <div>
+          <p class="label"><i aria-hidden="true"></i>score.live</p>
+          <h2 id="score-h" style="font-size:22px;font-weight:620">The score is arithmetic.</h2>
+          <p class="d">Rate each skill this sample posting asks for, 0 to 10. Watch the points move.</p>
+        </div>
+        <div class="ring">
+          <svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="41" fill="none" stroke="var(--track)" stroke-width="7"/><circle id="ringArc" cx="48" cy="48" r="41" fill="none" stroke="var(--orange)" stroke-width="7" stroke-linecap="round" stroke-dasharray="257.61" stroke-dashoffset="82.4"/></svg>
+          <output id="total" aria-live="polite" aria-label="Score">68</output>
+        </div>
+      </div>
+      <div class="posting"><b>Data Platform Engineer</b><small>sample · 6 skills</small></div>
+      <ul class="rows" id="rows"></ul>
+      <div class="score-foot">
+        <button class="chipbtn" type="button" id="allMax">all = 10</button>
+        <button class="chipbtn" type="button" id="allZero">all = 0</button>
+        <button class="chipbtn" type="button" id="reset">reset</button>
+      </div>
+      <p class="sum" id="sumline"></p>
+    </div>
   </div>
 </section>
 
-<section id="fit" class="fit">
-  <div class="wrap">
-    <h2>A fit score you can check by hand</h2>
-    <p class="lead">No model picks your jobs. The score is plain arithmetic over skills, so the same postings and the same profile always give the same list, and every number on a card can be traced back.</p>
-    <ol class="steps">
-      <li>
-        <h3>You rate your skills</h3>
-        <p>Every skill gets two numbers from 0 to 10: <strong>My expertise</strong>, how much of it you can show, and <strong>Goal importance</strong>, how much the job you want needs it. Import them from your CV, LinkedIn or JSON Resume, then adjust.</p>
-      </li>
-      <li>
-        <h3>Each posting is read for skills</h3>
-        <p>myJobs finds the skills a posting asks for, from a shared dictionary of technical skills, tools, industry knowledge, leadership and personal traits. Each is weighted by how critical that kind of skill is: a core technical skill counts more than a soft trait.</p>
-      </li>
-      <li>
-        <h3>Two scores, out of 100</h3>
-        <p>The posting's 100 points are split over the skills it asks for. Paid with your expertise, that is the <span class="fit-word">fit</span>; paid with your goal importance, the <em>goal</em>. The card shows their average. A posting that asks for three things you rate 9 beats one that asks for twenty you don't.</p>
-      </li>
-    </ol>
-    <p class="small">Location, title and your rules (words you never want in a title or description) only filter. They never add or subtract points. A posting with no description gets no fit score rather than a made-up one.</p>
+<!-- RANKING -->
+<section class="wrap" id="ranking" aria-labelledby="rank-h">
+  <div class="sechead">
+    <p class="kicker">01 / RANKING</p>
+    <h2 id="rank-h">A ranking nobody can buy.</h2>
+    <p>Every job comes from the employer, is shown once, and sits where your skills put it. No advertiser can move it.</p>
   </div>
-</section>
-
-<section id="tools" class="tools">
-  <div class="wrap">
-    <h2>The tools</h2>
-    <p class="lead">Every screenshot here comes from a made-up demo profile.</p>
-
-    <article class="tool">
-      <div class="text">
-        <h3>My Career: your skills</h3>
-        <p>One table per kind of skill, each with your two numbers. Change one and the whole list re-scores at once.</p>
-        <p>Fill it from a LinkedIn profile PDF, a JSON Resume, or your own CV. To read a CV in depth, myJobs writes a prompt: you paste it and your CV into any chat assistant you like, then paste the answer back. myJobs itself sends nothing.</p>
-        <p>Your positions, education and certifications live here too, and feed the CV builder.</p>
+  <div class="bento">
+    <article class="tile s7" style="--gx:30%">
+      <p class="label"><i aria-hidden="true"></i>jobs.filters</p>
+      <h3>Filters that show how many jobs each choice leaves.</h3>
+      <p class="d">Role, level, field, skills, employer, work type, workload, posting language, country, city or canton, posted date. <b>Rules you set only remove jobs.</b></p>
+      <div class="crop shot bleed" style="--ar:16/9;--z:1.55;--fx:0;--fy:.058">
+        <img class="im-l" src="img/04-jobs-filters-light-1600.webp" srcset="img/04-jobs-filters-light-800.webp 800w, img/04-jobs-filters-light-1600.webp 1600w" sizes="(max-width: 720px) 160vw, 1100px" alt="The Filters panel beside the job list: Skills and Role open, each role option with its job count." width="1600" height="1000" loading="lazy">
+        <img class="im-d" src="img/04-jobs-filters-dark-1600.webp" srcset="img/04-jobs-filters-dark-800.webp 800w, img/04-jobs-filters-dark-1600.webp 1600w" sizes="(max-width: 720px) 160vw, 1100px" alt="The Filters panel beside the job list: Skills and Role open, each role option with its job count." width="1600" height="1000" loading="lazy">
       </div>
-      <figure class="shot">
-        <picture>
-          <source srcset="img/profile-dark.webp" media="(prefers-color-scheme: dark)">
-          <img src="img/profile-light.webp" width="1440" height="900" loading="lazy" alt="The My Career screen on Skills: tables of managerial and personal skills, each row with a My expertise and a Goal importance number and plus and minus buttons.">
-        </picture>
-        <figcaption>Two numbers per skill: the whole input to the score.</figcaption>
-      </figure>
     </article>
-
-    <article class="tool">
-      <div class="text">
-        <h3>CV &amp; ATS check</h3>
-        <p>Open a posting and check your CV against it. myJobs reads your CV file (Word, PDF or Markdown) and shows:</p>
-        <ul>
-          <li>which of the posting's skills your CV mentions, weighted by how much the posting needs each one, with a grade from A to D</li>
-          <li>a step-by-step plan to raise the match, biggest gain first, with a reminder to add only what is true</li>
-          <li>skills that appear only in a skills list and never in your work history</li>
-          <li>whether the job title appears in your CV, because recruiters search by title</li>
-          <li>file checks that resume parsers document: contact details, section headings, date ranges</li>
-        </ul>
-        <p>This shows what keyword matching sees. It does not predict an outcome.</p>
+    <article class="tile s5" style="--gx:80%">
+      <p class="label"><i class="t" aria-hidden="true"></i>jobs.source</p>
+      <h3>Straight from the employer. Shown once.</h3>
+      <p class="d">When one vacancy sits in several places, you get one job, with the other ways to apply under it.</p>
+      <div class="doors" aria-label="Example: one job with several places to apply">
+        <div class="door main"><span class="ic" aria-hidden="true">ER</span><span><b>Frontend Lead</b><small>Example Robotics AG · own careers page</small></span></div>
+        <div class="door"><span class="ic" aria-hidden="true">+1</span><span>Also posted on a job board<small>same job, not a second card</small></span></div>
+        <div class="door"><span class="ic" aria-hidden="true">+1</span><span>Also on another careers page<small>same job, not a second card</small></span></div>
       </div>
-      <figure class="shot">
-        <picture>
-          <source srcset="img/job-dark.webp" media="(prefers-color-scheme: dark)">
-          <img src="img/job-light.webp" width="1440" height="900" loading="lazy" alt="A posting opened on its CV and ATS check tab: a 61% keyword match, grade C, and a numbered list of steps to raise it, each with the points it adds.">
-        </picture>
-        <figcaption>One posting's CV check, with the steps to raise it.</figcaption>
-      </figure>
-    </article>
-
-    <article class="tool">
-      <div class="text">
-        <h3>My Skills</h3>
-        <p>Your skills table, each with two numbers: your expertise and how much you want it. Beside it, what the postings for your professions and countries ask for most, next to what you have: the top technical skills, industry knowledge, spoken languages and work modes.</p>
-        <p>A gap here is a concrete next thing to learn. One button copies a prompt with your skills and these gaps for any chat assistant, asking for learning steps.</p>
-      </div>
-      <figure class="shot">
-        <picture>
-          <source srcset="img/goals-dark.webp" media="(prefers-color-scheme: dark)">
-          <img src="img/goals-light.webp" width="1440" height="900" loading="lazy" alt="The My Skills screen: the skills table grouped by kind, each skill with its expertise and goal importance numbers, and the side menu to technical skills, industry knowledge, you vs market and CV performance.">
-        </picture>
-        <figcaption>Your skills, with your expertise and goal for each.</figcaption>
-      </figure>
-    </article>
-
-    <article class="tool">
-      <div class="text">
-        <h3>CV builder</h3>
-        <p>Turn My Career into a CV. Pick a template, choose which positions and sections go in, and save a PDF. Each template says whether applicant tracking systems read it safely. Copy a template and edit its HTML and CSS if you want your own.</p>
-      </div>
-      <figure class="shot">
-        <picture>
-          <source srcset="img/cv-builder-dark.webp" media="(prefers-color-scheme: dark)">
-          <img src="img/cv-builder-light.webp" width="1440" height="900" loading="lazy" alt="The CV builder: a list of templates such as Classic, Academic CV and Tabular Lebenslauf, each marked ATS-safe or not, and a live preview of the CV.">
-        </picture>
-        <figcaption>Templates on the left, a live preview on the right.</figcaption>
-      </figure>
-    </article>
-
-    <article class="tool">
-      <div class="text">
-        <h3>Market</h3>
-        <p>Every posting myJobs has pulled is kept, with the day it appeared and the day it closed. The Market screen shows which skills employers ask for and how that share is trending, next to your own two numbers, plus how many jobs are posted and how long they stay open.</p>
-      </div>
-      <figure class="shot">
-        <picture>
-          <source srcset="img/markets-dark.webp" media="(prefers-color-scheme: dark)">
-          <img src="img/markets-light.webp" width="1440" height="900" loading="lazy" alt="The Market screen: counts of open and new jobs and median days open, and a table of skills in demand with the share of postings asking for each, a trend, and the profile's expertise and goal numbers.">
-        </picture>
-        <figcaption>Skills in demand. The demo has only a few days of history.</figcaption>
-      </figure>
-    </article>
-
-    <article class="tool">
-      <div class="text">
-        <h3>My Applications</h3>
-        <p>Mark a job as applied and it moves here. The same vacancy posted in several places counts once. Attach the CV and cover letter you sent; myJobs keeps a copy as it was that day.</p>
-        <p>If you connect your mailbox, myJobs reads it over IMAP with an app password you create and matches replies to the applications they answer. It is off until you set it up.</p>
-        <p>Your CVs, cover letters and certificates sit in My Documents, in plain folders next to the app.</p>
-      </div>
-      <figure class="shot">
-        <picture>
-          <source srcset="img/applied-dark.webp" media="(prefers-color-scheme: dark)">
-          <img src="img/applied-light.webp" width="1440" height="900" loading="lazy" alt="The My Applications screen: three applications from September, each with the date applied, a timeline, the number of days with no response, and buttons to open, mark rejected or remove.">
-        </picture>
-        <figcaption>Applications, with the days since each one went out.</figcaption>
-      </figure>
+      <div class="strike" aria-label="Things you will not see"><span>Sponsored</span><span>Promoted</span><span>Featured</span><span>Reposts</span></div>
+      <p class="d" style="font-size:14px">No AI model in fetching or scoring: same inputs, same list. A job with no skill found shows <b>n/a</b>, never a fake 0.</p>
     </article>
   </div>
 </section>
 
-<section id="privacy" class="privacy">
-  <div class="wrap">
-    <h2>Your data stays on your computer</h2>
-    <p class="lead">myJobs is one file. Put it in a folder, run it, and everything it creates goes in that folder: your skills, your CVs, your applications, the postings it pulled. Back it up, move it to another computer or delete it. There is no myJobs server and no account. Nothing about you is sent to us.</p>
-    <div class="cols">
-      <div>
-        <h3>No telemetry</h3>
-        <p>No analytics, no crash reports, no usage counts. This website has no tracking either.</p>
-        <h3>No AI in the scoring</h3>
-        <p>Fetching and scoring use no model. The optional prompts (reading a CV, learning steps) are text you copy into a chat assistant of your choice, when you choose.</p>
-      </div>
-      <div>
-        <h3>Your profile never leaves</h3>
-        <p>Postings are downloaded first and scored afterwards, on your machine. Career sites and job boards never see your skills, your CV or what you are looking for.</p>
-      </div>
-      <div>
-        <h3>What it connects to</h3>
-        <ul>
-          <li><strong>Career sites and job boards</strong>, to fetch postings when you press Sync.</li>
-          <li><strong>GitHub, for updates</strong>: once a day it reads a small signed version file. A new version of the app is downloaded only when you click Install.</li>
-          <li><strong>Your own mailbox</strong>, only if you set it up.</li>
-          <li><strong>Claude Code, only if you turn it on</strong>: an optional check after Sync for sources that broke, through your own install and account. Off by default.</li>
+<!-- METRICS -->
+<section class="wrap" id="metrics" aria-labelledby="met-h">
+  <div class="sechead">
+    <p class="kicker">02 / METRICS</p>
+    <h2 id="met-h">Know where you stand.</h2>
+    <p>Your skills against the real list on your computer: how many jobs fit, what moves that number, and the small things worth doing today.</p>
+  </div>
+  <div class="bento">
+    <article class="tile s12 split" style="--gx:15%">
+      <div style="padding-bottom:28px">
+        <p class="label"><i aria-hidden="true"></i>metrics.market_fit</p>
+        <h3 style="font-size:28px">25 of 241 jobs fit you today.</h3>
+        <p class="d">A job fits when it scores 50 or more. The screen tells you what moves that number, then lists the easy wins.</p>
+        <div class="stats" aria-label="Example market fit">
+          <div><b class="g">25</b><small>fit you</small></div>
+          <div><b class="t">41</b><small>close: 35 to 49</small></div>
+          <div><b>175</b><small>not yet</small></div>
+        </div>
+        <ul class="checks" aria-label="Example easy wins">
+          <li>Follow up with 1 company</li>
+          <li>Rate Go on your Profile: up to +25 jobs over your line</li>
+          <li>Look at 41 jobs just under your line</li>
         </ul>
       </div>
-    </div>
+      <div class="crop shot" style="--ar:16/10.5;--r:1.0417;--z:1.02;--fx:.01;--fy:.045;align-self:end;border-bottom:0;border-radius:14px 14px 0 0">
+        <img class="im-l" src="img/05-metrics-top-light-1600.webp" srcset="img/05-metrics-top-light-800.webp 800w, img/05-metrics-top-light-1600.webp 1600w" sizes="(max-width: 720px) 160vw, 1100px" alt="Metrics: the market fit gauge showing 25 of 241 jobs fit, and what moves your number." width="1600" height="1667" loading="lazy">
+        <img class="im-d" src="img/05-metrics-top-dark-1600.webp" srcset="img/05-metrics-top-dark-800.webp 800w, img/05-metrics-top-dark-1600.webp 1600w" sizes="(max-width: 720px) 160vw, 1100px" alt="Metrics: the market fit gauge showing 25 of 241 jobs fit, and what moves your number." width="1600" height="1667" loading="lazy">
+      </div>
+    </article>
+    <article class="tile s6" style="--gx:30%">
+      <p class="label"><i aria-hidden="true"></i>metrics.you_vs_market</p>
+      <h3>Your level, next to how many jobs ask.</h3>
+      <p class="d">Gaps and matches, skill by skill. Press one to rate it.</p>
+      <div class="crop shot bleed-c" style="--ar:16/10;--z:1.5;--fx:.02;--fy:.11">
+        <img class="im-l" src="img/06-metrics-you-vs-market-light-1600.webp" srcset="img/06-metrics-you-vs-market-light-800.webp 800w, img/06-metrics-you-vs-market-light-1600.webp 1600w" sizes="(max-width: 720px) 160vw, 1100px" alt="You vs the market: your level per skill on the left, how many jobs ask for it on the right." width="1600" height="1000" loading="lazy">
+        <img class="im-d" src="img/06-metrics-you-vs-market-dark-1600.webp" srcset="img/06-metrics-you-vs-market-dark-800.webp 800w, img/06-metrics-you-vs-market-dark-1600.webp 1600w" sizes="(max-width: 720px) 160vw, 1100px" alt="You vs the market: your level per skill on the left, how many jobs ask for it on the right." width="1600" height="1000" loading="lazy">
+      </div>
+    </article>
+    <article class="tile s6" style="--gx:70%">
+      <p class="label"><i class="t" aria-hidden="true"></i>metrics.points</p>
+      <h3>Where your points come from.</h3>
+      <p class="d">Strong skills, getting there, weak spots, never rated. And the ratings that would bring the most jobs over your line.</p>
+      <div class="crop shot bleed-c" style="--ar:16/10;--z:1.5;--fx:.02;--fy:.11">
+        <img class="im-l" src="img/06b-metrics-points-light-1600.webp" srcset="img/06b-metrics-points-light-800.webp 800w, img/06b-metrics-points-light-1600.webp 1600w" sizes="(max-width: 720px) 160vw, 1100px" alt="Where your points come from: a points bar and four buckets, strong skills, getting there, weak spots and never rated." width="1600" height="1000" loading="lazy">
+        <img class="im-d" src="img/06b-metrics-points-dark-1600.webp" srcset="img/06b-metrics-points-dark-800.webp 800w, img/06b-metrics-points-dark-1600.webp 1600w" sizes="(max-width: 720px) 160vw, 1100px" alt="Where your points come from: a points bar and four buckets, strong skills, getting there, weak spots and never rated." width="1600" height="1000" loading="lazy">
+      </div>
+    </article>
   </div>
 </section>
 
-<section id="download" class="download">
-  <div class="wrap">
-    <h2>Download</h2>
-    <p class="lead" id="dl-status">The first release is coming soon. Watch the <a href="https://github.com/canyavall/myjobs/releases">releases page</a> on GitHub.</p>
-    <div class="table-scroll">
-      <table class="dl">
-        <thead><tr><th scope="col">Platform</th><th scope="col">File</th><th scope="col">Size</th><th scope="col">SHA-256</th></tr></thead>
-        <tbody>
-          <tr data-platform="windows-x64"><th scope="row">Windows (x64)</th><td><a href="https://github.com/canyavall/myjobs/releases">myjobs-windows-x64.exe</a></td><td class="size">-</td><td class="sha">not released yet</td></tr>
-          <tr data-platform="darwin-arm64"><th scope="row">macOS (Apple silicon)</th><td><a href="https://github.com/canyavall/myjobs/releases">myjobs-darwin-arm64.tar.gz</a></td><td class="size">-</td><td class="sha">not released yet</td></tr>
-          <tr data-platform="darwin-x64"><th scope="row">macOS (Intel)</th><td><a href="https://github.com/canyavall/myjobs/releases">myjobs-darwin-x64.tar.gz</a></td><td class="size">-</td><td class="sha">not released yet</td></tr>
-          <tr data-platform="linux-x64"><th scope="row">Linux (x64)</th><td><a href="https://github.com/canyavall/myjobs/releases">myjobs-linux-x64</a></td><td class="size">-</td><td class="sha">not released yet</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="small">To check a file against its SHA-256: <code>certutil -hashfile myjobs-windows-x64.exe SHA256</code> on Windows, <code>shasum -a 256 myjobs</code> on macOS (the file inside the .tar.gz), <code>sha256sum myjobs-linux-x64</code> on Linux.</p>
-
-    <h3>First launch</h3>
-    <p>Put the file in an empty folder of its own, such as <code>myJobs</code>. When it starts, it creates its data next to itself and opens the dashboard. The files aren't code-signed yet, so your system will warn you the first time:</p>
-    <div class="cols">
-      <div>
-        <h4>Windows</h4>
-        <p>SmartScreen says "Windows protected your PC". Click <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
+<!-- CV -->
+<section class="wrap" id="cv" aria-labelledby="cv-h">
+  <div class="sechead">
+    <p class="kicker">03 / CV STUDIO</p>
+    <h2 id="cv-h">A CV made for the job.</h2>
+    <p>From words you already wrote in your Profile. You choose every change; the app writes nothing for you.</p>
+  </div>
+  <div class="bento">
+    <article class="tile s8" style="--gx:20%">
+      <p class="label"><i aria-hidden="true"></i>cv_studio.tailor</p>
+      <h3>Tailor to a job with the versions that match its skills.</h3>
+      <p class="d">Edit on paper-sized sheets. Up to 50 saved CVs, 20 versions per section. The PDF is printed on your computer, in a text order ATS software can read.</p>
+      <div class="crop shot bleed" style="--ar:16/9;--z:1.12;--fx:.065;--fy:.05">
+        <img class="im-l" src="img/07-cv-studio-tailored-light-1600.webp" srcset="img/07-cv-studio-tailored-light-800.webp 800w, img/07-cv-studio-tailored-light-1600.webp 1600w" sizes="(max-width: 720px) 160vw, 1100px" alt="CV Studio tailoring a CV for a Frontend Lead job: recommended versions on the left, the CV on a paper sheet on the right." width="1600" height="1000" loading="lazy">
+        <img class="im-d" src="img/07-cv-studio-tailored-dark-1600.webp" srcset="img/07-cv-studio-tailored-dark-800.webp 800w, img/07-cv-studio-tailored-dark-1600.webp 1600w" sizes="(max-width: 720px) 160vw, 1100px" alt="CV Studio tailoring a CV for a Frontend Lead job: recommended versions on the left, the CV on a paper sheet on the right." width="1600" height="1000" loading="lazy">
       </div>
-      <div>
-        <h4>macOS</h4>
-        <p>Pick <strong>Apple silicon</strong> (M1 and later) or <strong>Intel</strong>: Apple menu, About This Mac, Chip or Processor. The other one will not run.</p>
-        <p>Double-click the <code>.tar.gz</code>: it unpacks to a file called <code>myjobs</code>. Right-click it and choose <strong>Open</strong>. On macOS 15 and later, if it is blocked, go to System Settings, Privacy &amp; Security and click <strong>Open Anyway</strong>.</p>
-        <p>Or, in Terminal, from the folder:</p>
-        <pre><code>tar -xzf myjobs-darwin-*.tar.gz
-xattr -d com.apple.quarantine myjobs
-./myjobs</code></pre>
-      </div>
-      <div>
-        <h4>Linux</h4>
-        <pre><code>chmod +x myjobs-linux-x64
-./myjobs-linux-x64</code></pre>
-      </div>
-    </div>
-    <p class="small">After that, myJobs checks for updates itself and shows new versions in its notification bell. It never installs one without asking.</p>
+    </article>
+    <article class="tile s4" style="--gx:80%">
+      <p class="label"><i class="t" aria-hidden="true"></i>prepare.keyword_check</p>
+      <h3>See what your CV misses before you send it.</h3>
+      <div class="kwrow"><span class="pct">84%</span><span><span class="grade">Grade C</span><br><small style="color:var(--muted);font-size:13px">keyword match, sample job</small></span></div>
+      <ol class="raise" aria-label="How to raise it">
+        <li><span class="n">1</span><span>Add <b>Terraform / IaC tools</b> to a role where you used it</span><span class="p">+16 pts</span></li>
+        <li><span class="n">2</span><span>Show <b>Kubernetes</b> in a role, not only in a skills list</span></li>
+        <li><span class="n">3</span><span>Fix the file: add a phone number</span></li>
+      </ol>
+      <p class="true">Only add what is true. Every keyword is a question in the interview.</p>
+    </article>
   </div>
 </section>
 
+<!-- TRACK -->
+<section class="wrap" id="track" aria-labelledby="track-h">
+  <div class="sechead">
+    <p class="kicker">04 / APPLICATIONS</p>
+    <h2 id="track-h">Every application, on one timeline.</h2>
+    <p>A frozen copy of what you sent, every step after it, and the replies from your mailbox if you turn it on.</p>
+  </div>
+  <div class="bento">
+    <article class="tile s4" style="--gx:20%">
+      <p class="label"><i aria-hidden="true"></i>applications.timeline</p>
+      <h3>Software engineer</h3>
+      <p class="d" style="margin-top:4px;font-size:14px">Ironleaf Mobility AG · sample</p>
+      <ol class="tl" aria-label="Example application timeline">
+        <li><span class="dot" aria-hidden="true"></span><span><b>Applied</b><small>Sep 8 · CV copy kept</small></span></li>
+        <li><span class="dot" aria-hidden="true"></span><span><b>Acknowledged</b><small>Sep 10</small></span></li>
+        <li><span class="dot" aria-hidden="true"></span><span><b>Interview</b><small>Sep 18 · first call</small></span></li>
+        <li><span class="dot wait" aria-hidden="true"></span><span><b>No response yet</b><small>add one when it comes</small></span></li>
+      </ol>
+      <p class="d" style="font-size:14px">Works as the record of applications a Swiss unemployment office asks for.</p>
+    </article>
+    <article class="tile s8" style="--gx:70%">
+      <p class="label"><i class="t" aria-hidden="true"></i>mailbox.optional</p>
+      <h3>Replies land on the right application.</h3>
+      <p class="d">Off unless you turn it on. With an app password it <b>only reads</b>, only the last 30 days, and sorts each reply.</p>
+      <div class="chips" aria-label="Reply types"><span>Offer</span><span>Interview</span><span>Rejection</span><span>Acknowledgement</span></div>
+      <div class="crop shot bleed" style="--ar:16/7.6;--z:1.72;--fx:.425;--fy:.15">
+        <img class="im-l" src="img/09-applications-timeline-light-1600.webp" srcset="img/09-applications-timeline-light-800.webp 800w, img/09-applications-timeline-light-1600.webp 1600w" sizes="(max-width: 720px) 160vw, 1100px" alt="Applications: one application open, with its timeline Applied, Acknowledged and two Interviews." width="1600" height="1000" loading="lazy">
+        <img class="im-d" src="img/09-applications-timeline-dark-1600.webp" srcset="img/09-applications-timeline-dark-800.webp 800w, img/09-applications-timeline-dark-1600.webp 1600w" sizes="(max-width: 720px) 160vw, 1100px" alt="Applications: one application open, with its timeline Applied, Acknowledged and two Interviews." width="1600" height="1000" loading="lazy">
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- LOCAL -->
+<section class="wrap" id="local" aria-labelledby="local-h">
+  <div class="sechead">
+    <p class="kicker">05 / LOCAL</p>
+    <h2 id="local-h">No account. No server. One file.</h2>
+    <p>Your profile and CV live in one file on your computer. There is no server to send them to.</p>
+  </div>
+  <div class="bento">
+    <article class="tile s8" style="--gx:50%">
+      <p class="label"><i aria-hidden="true"></i>network.what_leaves</p>
+      <h3>What leaves your computer. All of it.</h3>
+      <div class="flow">
+        <div class="box local">
+          <h4>YOUR COMPUTER</h4>
+          <ul><li>Profile and skill ratings</li><li>Scores, CVs, applications</li><li>Mailbox replies</li></ul>
+          <div class="db"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg><span><b>myjobs.db</b> · next to the app</span></div>
+        </div>
+        <div class="arrows" aria-hidden="true">
+          <svg viewBox="0 0 56 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h50m-6-5 6 5-6 5"/><path d="M54 18H4m6-5-6 5 6 5" opacity=".5"/></svg>
+          <span>only this</span>
+        </div>
+        <div class="box">
+          <h4>THE INTERNET</h4>
+          <ul>
+            <li>Requests for public job postings<small>profile never sent</small></li>
+            <li>Daily signed update check<small>GitHub</small></li>
+            <li>Your mailbox<small>if you turn it on</small></li>
+          </ul>
+        </div>
+      </div>
+      <p class="d" style="font-size:14px">No telemetry. The app sends nothing to an AI. Without a connection you keep working with the list you already have.</p>
+    </article>
+    <article class="tile s4" style="--gx:80%">
+      <p class="label"><i class="t" aria-hidden="true"></i>updates.signed</p>
+      <h3>Signed, checked, never silent.</h3>
+      <ul class="checks">
+        <li>Manifest signed with ed25519</li>
+        <li>Every download verified by sha256</li>
+        <li>New version only on your click</li>
+        <li>Roll back if you need to</li>
+      </ul>
+      <div style="margin-top:26px;padding-top:20px;border-top:1px dashed var(--line-2)"><p class="big">0 accounts</p><p class="d" style="font-size:14px">No sign-up, no login. Open the app and start.</p></div>
+    </article>
+    <article class="tile s4 fact">
+      <p class="label"><i aria-hidden="true"></i>fact.ranking</p>
+      <p class="big">Paid placement</p>
+      <p class="d">On big job sites, sponsored jobs are paid per click and shown first. In myJobs the order comes only from your skills.</p>
+      <p class="src">Source: <a href="https://www.indeed.com/hire/resources/howtohub/how-pricing-works-on-indeed" rel="noopener">Indeed, how pricing works</a></p>
+    </article>
+    <article class="tile s4 fact">
+      <p class="label"><i aria-hidden="true"></i>fact.data</p>
+      <p class="big">8 of 9</p>
+      <p class="d">job platforms in one study sell user data (US sample, study by a privacy vendor). myJobs has no account to sell.</p>
+      <p class="src">Source: <a href="https://blog.incogni.com/privacy-cost-of-job-seeking/" rel="noopener">Incogni, May 2026</a></p>
+    </article>
+    <article class="tile s4" style="--gx:70%">
+      <p class="label"><i class="t" aria-hidden="true"></i>coverage</p>
+      <h3>Strongest in Switzerland and its neighbours.</h3>
+      <div class="countries" aria-label="Countries with the strongest coverage"><span class="hi">CH</span><span class="hi">DE</span><span class="hi">AT</span><span class="hi">LI</span><span class="hi">LU</span><span>+ rest of Europe</span></div>
+      <p class="d" style="font-size:14px">Career sites across Switzerland and Europe. The app speaks English, German, French, Spanish, Italian and Polish.</p>
+    </article>
+  </div>
+</section>
+
+<!-- DOWNLOAD -->
+<section class="wrap" id="download" aria-labelledby="dl-h" style="margin-top:120px">
+  <div class="tile dl">
+    <img class="icon" src="img/app_icon_192x192.png" alt="" width="72" height="72">
+    <h2 id="dl-h">Free. Local. Yours.</h2>
+    <p class="d">One app, one file, no account. Pick your system.</p>
+    <div class="oses">
+      <a class="os" data-os="win" href="https://github.com/canyavall/myjobs/releases/latest/download/myjobs-windows-x64.exe"><b>Windows</b><small>x64 · .exe</small><span class="go">Download</span></a>
+      <a class="os" data-os="mac" href="https://github.com/canyavall/myjobs/releases/latest/download/myJobs-darwin-arm64.dmg"><b>macOS</b><small>Apple silicon · .dmg</small><span class="go">Download</span></a>
+      <a class="os" data-os="macintel" href="https://github.com/canyavall/myjobs/releases/latest/download/myJobs-darwin-x64.dmg"><b>macOS</b><small>Intel · .dmg</small><span class="go">Download</span></a>
+      <a class="os" data-os="linux" href="https://github.com/canyavall/myjobs/releases/latest/download/myjobs-linux-x64"><b>Linux</b><small>x64</small><span class="go">Download</span></a>
+    </div>
+    <div class="warn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5M12 18v.5"/></svg>
+      <span><b>Honest note: your first launch shows a warning.</b> The app is not code-signed yet, so Windows SmartScreen or macOS Gatekeeper warns you the first time. Confirm once. After that, every update is signed and verified before it installs.</span>
+    </div>
+    <p class="allfiles">All files and release notes: <a href="https://github.com/canyavall/myjobs/releases/latest" rel="noopener">github.com/canyavall/myjobs/releases/latest</a></p>
+  </div>
+</section>
 </main>
 
-<footer class="foot">
+<footer>
   <div class="wrap">
-    <p>myJobs. Runs locally. This site uses no cookies and no analytics; the download button reads the current version from GitHub.</p>
+    <span class="brand" style="font-size:15px">
+      <img class="im-l" src="img/mark.png" alt="" width="22" height="22" style="width:22px;height:22px">
+      <img class="im-d" src="img/mark-dark.png" alt="" width="22" height="22" style="width:22px;height:22px">
+      myJobs
+    </span>
+    <span>This website has no tracking. The app has no telemetry. No salaries, anywhere.</span>
+    <a href="https://github.com/canyavall/myjobs/releases" rel="noopener">Releases on GitHub</a>
   </div>
 </footer>
+
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById('themeBtn');
+  var q=new URLSearchParams(location.search).get('theme');
+  if(q==='dark'||q==='light') root.setAttribute('data-theme',q);
+  function isDark(){var t=root.getAttribute('data-theme');return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
+  function label(){btn.setAttribute('aria-label',isDark()?'Switch to light theme':'Switch to dark theme')}
+  label();
+  btn.addEventListener('click',function(){root.setAttribute('data-theme',isDark()?'light':'dark');label()});
+
+  // Score: points = 100 x c / C x rating / 10, C = max(sum of c, 40).
+  // Weights 10+10+8+7+4+3 = 42 >= 40, so C = 42: all ratings at 10 give exactly 100, all at 0 give 0.
+  // Start example (ratings 9, 8, 4, 6, 5, 7):
+  //   Python 100x10/42x0.9 = 21.43 | TypeScript 100x10/42x0.8 = 19.05 | Kubernetes 100x8/42x0.4 = 7.62
+  //   Data modelling 100x7/42x0.6 = 10.00 | Stakeholder mgmt 100x4/42x0.5 = 4.76 | Teamwork 100x3/42x0.7 = 5.00
+  //   total = 10 x (90+80+32+42+20+21) / 42 = 2850/42 = 67.86 -> shown as 68
+  var skills=[
+    {name:'Python',kind:'technical',c:10,e:9,col:'#F66B21'},
+    {name:'TypeScript',kind:'technical',c:10,e:8,col:'#F68A4E'},
+    {name:'Kubernetes',kind:'tooling',c:8,e:4,col:'#24B2B7'},
+    {name:'Data modelling',kind:'knowledge',c:7,e:6,col:'#5FB865'},
+    {name:'Stakeholder management',kind:'managerial',c:4,e:5,col:'#C9B08A'},
+    {name:'Teamwork',kind:'personal',c:3,e:7,col:'#8E97A0'}
+  ];
+  var start=skills.map(function(s){return s.e});
+  var rows=document.getElementById('rows'), total=document.getElementById('total'), arc=document.getElementById('ringArc'), sumline=document.getElementById('sumline');
+  var W=skills.reduce(function(a,s){return a+s.c},0), C=Math.max(W,40), CIRC=257.61;
+  function fmt(n){return n.toFixed(2).replace(/\.?0+$/,'')}
+  skills.forEach(function(s,i){
+    var li=document.createElement('li'), id='sk'+i;
+    li.innerHTML='<label class="nm" for="'+id+'"><b>'+s.name+'</b><small>'+s.kind+' · weight '+s.c+'</small></label>'+
+      '<input type="range" id="'+id+'" min="0" max="10" step="1" value="'+s.e+'" style="--c:'+s.col+'">'+
+      '<span class="val" aria-hidden="true"></span><span class="pt"></span>';
+    s.input=li.querySelector('input'); s.val=li.querySelector('.val'); s.pt=li.querySelector('.pt');
+    s.input.addEventListener('input',function(){s.e=+s.input.value;render()});
+    rows.appendChild(li);
+  });
+  function setAll(fn){skills.forEach(function(s,i){s.e=fn(i);s.input.value=s.e});render()}
+  document.getElementById('allMax').addEventListener('click',function(){setAll(function(){return 10})});
+  document.getElementById('allZero').addEventListener('click',function(){setAll(function(){return 0})});
+  document.getElementById('reset').addEventListener('click',function(){setAll(function(i){return start[i]})});
+  function render(){
+    var sum=0;
+    skills.forEach(function(s){
+      var p=100*s.c/C*s.e/10; sum+=p;
+      s.val.textContent=s.e; s.pt.textContent=fmt(p);
+      s.input.style.setProperty('--p',(s.e*10)+'%');
+      s.input.setAttribute('aria-valuetext',s.e+' of 10, '+fmt(p)+' points');
+    });
+    var r=Math.round(sum);
+    total.textContent=r;
+    arc.setAttribute('stroke-dashoffset',(CIRC*(1-r/100)).toFixed(2));
+    sumline.innerHTML='share = 100 × weight ÷ '+C+' (weights add up to '+W+'; the floor is 40)<br>points = share × rating ÷ 10 · total <b>'+fmt(sum)+'</b> → <b>'+r+'</b>';
+  }
+  render();
+
+  // Apple silicon vs Intel cannot be told from a browser reliably: a Mac marks both Mac tiles. Phones get no guess.
+  var ua=navigator.userAgent.toLowerCase(), pf=((navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||'').toLowerCase();
+  var os=/android|iphone|ipad/.test(ua)?'':pf.indexOf('win')===0?'win':pf.indexOf('mac')===0?'mac':pf.indexOf('linux')===0?'linux':'';
+  if(os) document.querySelectorAll('.os[data-os^="'+os+'"]').forEach(function(el){el.classList.add('mine')});
+})();
+</script>
 </body>
 </html>
